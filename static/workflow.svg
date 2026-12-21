@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" width="1140" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc382d"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="640" fill="#f8fafc"/>
+  <text x="570" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">RepoDeployer — Deploy, Live Logs &amp; Recovery Workflow</text>
+
+  <!-- Section labels -->
+  <text x="30" y="80" font-size="13" font-weight="700" fill="#64748b" letter-spacing="1">DEPLOY + LIVE LOGS</text>
+  <text x="30" y="440" font-size="13" font-weight="700" fill="#64748b" letter-spacing="1">RECOVERY (REFRESH OR DROPPED SOCKET)</text>
+  <line x1="30" y1="425" x2="1110" y2="425" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Boxes: top row -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="100" width="180" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="120" y="150" font-weight="700" fill="#0c4a6e">Browser</text>
+
+    <rect x="330" y="100" width="180" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="420" y="150" font-weight="700" fill="#4c1d95">API Server</text>
+
+    <rect x="640" y="100" width="180" height="90" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="730" y="150" font-weight="700" fill="#7c2d12">ECS Fargate Build</text>
+
+    <rect x="930" y="100" width="180" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="1020" y="150" font-weight="700" fill="#14532d">S3 Bucket</text>
+
+    <!-- Redis -->
+    <rect x="590" y="265" width="280" height="120" rx="10" fill="#fee2e2" stroke="#dc382d" stroke-width="2"/>
+    <text x="730" y="293" font-weight="700" fill="#7f1d1d">Redis</text>
+    <rect x="610" y="310" width="116" height="50" rx="6" fill="#fff" stroke="#dc382d"/>
+    <text x="668" y="340" font-size="13" font-weight="700" fill="#7f1d1d">Stream</text>
+    <rect x="736" y="310" width="116" height="50" rx="6" fill="#fff" stroke="#dc382d"/>
+    <text x="794" y="340" font-size="13" font-weight="700" fill="#7f1d1d">Pub/Sub</text>
+
+    <!-- Reverse proxy -->
+    <rect x="930" y="265" width="180" height="90" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text x="1020" y="315" font-weight="700" fill="#713f12">Reverse Proxy</text>
+  </g>
+
+  <!-- Arrows top -->
+  <g stroke="#475569" stroke-width="2" fill="none" font-size="12" fill-opacity="1">
+    <path d="M210,128 H330" marker-end="url(#arr)"/>
+    <path d="M510,128 H640" marker-end="url(#arr)"/>
+    <path d="M820,145 H930" marker-end="url(#arr)"/>
+    <path d="M730,190 V265" marker-end="url(#arr)"/>
+    <path d="M1020,190 V265" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+    <path d="M590,325 H420 V190" marker-end="url(#arr)"/>
+    <path d="M330,165 H210" marker-end="url(#arr)"/>
+    <path d="M930,310 H870" stroke="#94a3b8" stroke-dasharray="5 4" marker-end="url(#arr)" display="none"/>
+  </g>
+  <g font-size="12" fill="#0f172a" text-anchor="middle">
+    <text x="270" y="120"><tspan font-weight="700">1.</tspan> POST /project</text>
+    <text x="270" y="136" fill="#475569" font-size="11">{ gitURL, slug }</text>
+    <text x="575" y="120"><tspan font-weight="700">2.</tspan> RunTask</text>
+    <text x="575" y="136" fill="#475569" font-size="11">+ DEPLOYMENT_ID</text>
+    <text x="875" y="137"><tspan font-weight="700">3.</tspan> upload dist</text>
+    <text x="800" y="228" text-anchor="start"><tspan font-weight="700">4.</tspan> XADD event to Stream</text>
+    <text x="800" y="244" text-anchor="start" fill="#475569" font-size="11">then PUBLISH with same id</text>
+    <text x="1030" y="228" text-anchor="start" fill="#475569" font-size="11">serves build</text>
+    <text x="500" y="316" text-anchor="end"><tspan font-weight="700">5.</tspan> live push</text>
+    <text x="500" y="332" text-anchor="end" fill="#475569" font-size="11">(psubscribe logs:*)</text>
+    <text x="270" y="183"><tspan font-weight="700">6.</tspan> Socket.IO</text>
+    <text x="270" y="198" fill="#475569" font-size="11">{id,type,log}</text>
+  </g>
+
+  <!-- Recovery lane -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="490" width="230" height="70" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>
+    <text x="145" y="530" font-weight="700" fill="#0f172a">A. Connection lost</text>
+
+    <rect x="310" y="490" width="230" height="70" rx="10" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+    <text x="425" y="530" font-weight="700" fill="#0c4a6e">B. Client resubscribes</text>
+
+    <rect x="590" y="490" width="230" height="70" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="705" y="530" font-weight="700" fill="#4c1d95">C. Server replays</text>
+
+    <rect x="870" y="490" width="240" height="70" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+    <text x="990" y="530" font-weight="700" fill="#14532d">D. Client merges</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M260,525 H310" marker-end="url(#arr)"/>
+    <path d="M540,525 H590" marker-end="url(#arr)"/>
+    <path d="M820,525 H870" marker-end="url(#arr)"/>
+  </g>
+
+  <text x="570" y="600" text-anchor="middle" font-size="12" fill="#64748b">Each deploy gets a unique deploymentId, so redeploying the same slug never mixes logs. Verified by tests/replay.test.js against a real Redis.</text>
+</svg>
