@@ -1,4 +1,4 @@
-# Vercel Clone
+# Repo Deployer
 
 ![Workflow: deploy, live logs and recovery](static/workflow.svg)
 
